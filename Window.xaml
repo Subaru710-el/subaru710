@@ -1,0 +1,128 @@
+﻿<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ Title="琉璃 Ruri · 赛博精灵 0.1" Width="462" Height="578" WindowStyle="None" AllowsTransparency="True"
+ ResizeMode="NoResize" Background="Transparent" Foreground="White" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#E20B3979"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="12,6"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Shell" Background="{TemplateBinding Background}" BorderBrush="#80CBFF" BorderThickness="1" CornerRadius="18" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers><Trigger Property="Width" Value="84"><Setter TargetName="Shell" Property="CornerRadius" Value="42"/></Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="Background" Value="#1268D9"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shell" Property="Background" Value="#084697"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="8">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="280"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Canvas Name="Stage" Width="300" Height="280" HorizontalAlignment="Center" Cursor="SizeAll" ToolTip="拖动琉璃移动窗口">
+   <Rectangle Canvas.Left="66" Width="166" Height="270" Fill="#01000000"/>
+   <Ellipse Canvas.Left="86" Canvas.Top="252" Width="128" Height="17" Fill="#AC10565A" Stroke="#6AFFBF" StrokeThickness="2"/>
+   <Ellipse Canvas.Left="108" Canvas.Top="257" Width="84" Height="7" Fill="#62F8BA"/>
+   <Canvas Name="Buddy">
+    <Canvas.Effect><DropShadowEffect Color="#062459" BlurRadius="6" ShadowDepth="2"/></Canvas.Effect>
+    <Canvas.Resources>
+     <LinearGradientBrush x:Key="Hair" StartPoint="0,0" EndPoint="0.25,1">
+      <GradientStop Color="#CAF5FF" Offset="0"/><GradientStop Color="#689DFD" Offset=".45"/><GradientStop Color="#4149B4" Offset="1"/>
+     </LinearGradientBrush>
+     <LinearGradientBrush x:Key="Dress" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#468EFA" Offset="0"/><GradientStop Color="#152876" Offset=".8"/>
+     </LinearGradientBrush>
+     <Style TargetType="Path">
+      <Setter Property="Stroke" Value="#142962"/><Setter Property="StrokeThickness" Value="1.6"/><Setter Property="StrokeLineJoin" Value="Round"/>
+     </Style>
+    </Canvas.Resources>
+    <!-- 头顶到下巴约 50，脚底在 260 -->
+    <Path Fill="{StaticResource Hair}" Data="M124,33 Q150,-8 176,32 C186,67 171,93 206,127 Q180,126 169,108 L177,135 126,135 129,111 Q112,133 90,129 C127,103 110,66 124,33Z"/>
+    <Path Fill="#BBDFFF" Data="M130,92 Q117,160 90,186 L115,179 125,191 150,113 177,191 184,179 209,183 Q177,146 169,90Z"/>
+    <Path Fill="#FFE3D1" Data="M128,139 L149,140 141,205 128,203Z M151,140 L172,139 174,203 161,204Z"/>
+    <Path Fill="#F1FAFF" Data="M127,180 L144,184 135,247 124,248Z M158,184 L175,180 180,248 168,249Z"/>
+    <Path Fill="{StaticResource Dress}" Data="M125,207 L141,213 134,246 135,258 112,258 Q111,252 123,246Z M163,213 L176,207 180,246 Q194,252 191,258 L167,258 168,246Z"/>
+    <Path Stroke="#86F4FF" StrokeThickness="3" Data="M124,218 L138,223 M165,223 L178,218 M113,256 H134 M168,256 H190"/>
+    <Path Fill="#FFE3D1" Data="M123,92 L110,119 101,141 Q96,155 105,153 L111,141 125,121 136,97Z"/>
+    <Path Fill="#F3FAFF" Data="M141,68 Q122,65 113,97 L131,106 138,91 166,96 185,115 198,103 Q181,66 159,68Z"/>
+    <Canvas Name="Arm">
+     <Canvas.RenderTransform><RotateTransform CenterX="191" CenterY="108"/></Canvas.RenderTransform>
+     <Path Fill="#FFE3D1" Data="M185,107 L201,78 199,68 Q201,64 204,72 L209,58 Q213,56 211,68 L216,60 Q220,60 215,72 L219,68 Q222,71 210,83 L198,112 Q189,122 185,107Z"/>
+     <Path Fill="#3674DD" Data="M194,88 L207,95 204,102 191,95Z"/>
+    </Canvas>
+    <Path Fill="#FFE3D1" Data="M144,53 L143,66 135,70 150,86 165,70 157,66 156,53Z"/>
+    <Path Fill="{StaticResource Dress}" Data="M133,76 L150,84 167,76 Q173,90 163,110 Q181,137 192,151 Q151,172 108,151 Q119,129 137,110 Q127,88 133,76Z"/>
+    <Path Fill="#F3FCFF" Data="M133,70 L150,81 166,69 173,76 150,94 127,77Z M150,114 L167,156 Q151,162 134,156Z"/>
+    <Path Stroke="#8BEAFF" StrokeThickness="3" Data="M112,145 Q150,163 188,145 M136,109 H164"/>
+    <Path Fill="#58F2FF" Stroke="#FFF3BC" StrokeThickness="2" Data="M150,78 L156,86 150,95 144,86Z M150,103 L156,109 150,115 144,109Z"/>
+    <!-- 尖耳和耳坠 -->
+    <Path Fill="#FFD9C6" Data="M132,41 L95,29 Q110,54 132,52Z M168,41 L205,29 Q190,54 168,52Z"/>
+    <Path Stroke="#DB887D" Data="M108,37 L124,45 M192,37 L176,45"/>
+    <Path Fill="#70F7FF" Stroke="#FFE594" Data="M115,47 l3,9 -3,6 -3,-6Z M185,47 l3,9 -3,6 -3,-6Z"/>
+    <Path Fill="#FFE8D7" Data="M127,34 Q150,0 173,34 Q173,59 150,63 Q127,59 127,34Z"/>
+    <Path Fill="{StaticResource Hair}" Data="M124,40 C118,6 159,2 172,22 Q182,32 174,61 L168,41 Q155,36 151,25 Q148,36 135,40 L139,31 Q130,42 127,64Z"/>
+    <Path Stroke="#ECFCFF" StrokeThickness="2.5" Data="M130,26 Q136,17 147,17 M151,17 L155,18"/>
+    <Path Name="Eyes" Fill="#1460AC" Data="M135,43 Q139,40 143,43 L142,49 Q137,53 136,47Z M157,43 Q161,40 165,43 L164,48 Q159,53 158,47Z"/>
+    <Path Stroke="White" StrokeThickness="2" Data="M138,44 h2 M160,44 h2"/>
+    <Path Stroke="#C06A70" Data="M146,54 Q150,58 154,54"/>
+    <Path Name="StarPin" Visibility="Collapsed" Fill="#FFF4A3" Stroke="#F6AF42" Data="M170,17 L173,24 181,25 174,30 175,38 169,33 162,36 165,29 160,23 167,24Z"/>
+   </Canvas>
+  </Canvas>
+  <StackPanel Grid.RowSpan="4" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,4,0">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+    <Button Name="Minimize" Width="32" Height="32" Padding="0" ToolTip="最小化">−</Button>
+    <Button Name="CloseBtn" Width="32" Height="32" Padding="0" Margin="6,0,0,0" ToolTip="关闭">×</Button>
+   </StackPanel>
+   <Button Name="Settings" Width="84" Height="84" Margin="0,10,0,0" Padding="0">⚙ 设置</Button>
+   <StackPanel Name="Menu" Visibility="Collapsed">
+    <Button Name="Avatar" Width="84" Height="84" Padding="0" Margin="0,9,0,0">角色模型</Button>
+    <Button Name="Model" Width="84" Height="84" Padding="0" Margin="0,9,0,0">对话模型</Button>
+    <Button Name="Audio" Width="84" Height="84" Padding="0" Margin="0,9,0,0">调试声音</Button>
+   </StackPanel>
+  </StackPanel>
+  <ScrollViewer Name="Scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="2,6,100,8">
+   <StackPanel Name="History"/>
+  </ScrollViewer>
+  <Border Grid.Row="2" Name="Options" Margin="0,0,100,0" Visibility="Collapsed" VerticalAlignment="Top" Background="#F009254D" CornerRadius="18" BorderThickness="1" BorderBrush="#80CBFF" Padding="14,10">
+   <StackPanel>
+    <DockPanel>
+     <Button Name="Done" DockPanel.Dock="Right" Padding="10,3">完成</Button>
+     <TextBlock Name="Heading" FontWeight="Bold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ComboBox Name="Choices" Margin="0,10,0,8" Padding="6"/>
+    <TextBlock Name="Note" TextWrapping="Wrap" Foreground="#B9DFFF" FontSize="13"/>
+    <StackPanel Name="SoundControls" Visibility="Collapsed" Margin="0,8,0,0">
+     <DockPanel>
+      <TextBlock VerticalAlignment="Center">音量</TextBlock>
+      <Button Name="Play" DockPanel.Dock="Right" Padding="12,3">试听</Button>
+      <Slider Name="Volume" Maximum="100" Value="60" VerticalAlignment="Center" Margin="10,0"/>
+     </DockPanel>
+     <CheckBox Name="ReadAloud" Margin="0,6,0,0" Foreground="White">朗读小零的回复</CheckBox>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="3" Margin="0,0,100,0" Background="#BD08254E" CornerRadius="23" Padding="14,5,5,5" BorderBrush="#65BEFF" BorderThickness="1.5">
+   <DockPanel>
+    <Button Name="Send" DockPanel.Dock="Right" Width="66" Height="34" Background="#166BE1">发送</Button>
+    <Grid Margin="0,0,8,0">
+     <TextBlock Name="Hint" VerticalAlignment="Center" Foreground="#D1E8FF">跟小零说点什么…</TextBlock>
+     <TextBox Name="Input" MaxLength="500" VerticalContentAlignment="Center" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0"/>
+    </Grid>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>
+
+
+

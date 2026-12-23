@@ -1,0 +1,91 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ Title="赛博精灵 0.1 · 蓝色版" Width="372" Height="486" WindowStyle="None" AllowsTransparency="True"
+ ResizeMode="NoResize" Background="Transparent" Foreground="White" WindowStartupLocation="CenterScreen"
+ FontFamily="Microsoft YaHei UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#E20B3979"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="12,6"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Shell" Background="{TemplateBinding Background}" BorderBrush="#80CBFF" BorderThickness="1" CornerRadius="18" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="Background" Value="#1268D9"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shell" Property="Background" Value="#084697"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="8">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="160"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Canvas Name="Stage" Width="300" Height="160" HorizontalAlignment="Center" Cursor="SizeAll" ToolTip="拖动小零移动窗口">
+   <Rectangle Canvas.Left="93" Width="114" Height="155" Fill="#01000000"/>   <Ellipse Canvas.Left="96" Canvas.Top="139" Width="108" Height="14" Fill="#BB125550" Stroke="#65F9AC"/>
+   <Ellipse Canvas.Left="119" Canvas.Top="143" Width="62" Height="6" Fill="#65F9AC"/>
+   <Canvas Name="Buddy"><Canvas.Effect><DropShadowEffect Color="#00327F" BlurRadius="6" ShadowDepth="1"/></Canvas.Effect>
+    <Path Name="Body" Stroke="#ECF4FF" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+     Data="M150,69 V111 M132,144 L150,111 168,144 M150,83 L130,92 122,106 M150,83 L174,91"/>
+    <Path Name="Arm" Stroke="#ECF4FF" StrokeThickness="6" StrokeLineJoin="Round" StrokeEndLineCap="Round" Data="M174,91 L186,67">
+     <Path.RenderTransform><RotateTransform CenterX="174" CenterY="91"/></Path.RenderTransform>
+    </Path>
+    <Rectangle Name="Head" Canvas.Left="119" Canvas.Top="23" Width="62" Height="49" RadiusX="22" RadiusY="22" Fill="#11192F" Stroke="#ECF4FF" StrokeThickness="5"/>
+    <Path Name="Eyes" Stroke="#60CDFF" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M139,44 v8 M161,44 v8"/>
+    <Path Stroke="#60CDFF" StrokeThickness="6" StrokeEndLineCap="Round" Data="M139,77 H162 L173,82"/>
+       <Path Name="Ears" Visibility="Collapsed" Stroke="#87CFFF" StrokeThickness="4" StrokeLineJoin="Round" Fill="#143068" Data="M120,37 L121,10 140,23 Z M160,23 L179,10 180,37 Z"/>
+   </Canvas>
+  </Canvas>
+  <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,0,0">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Name="Minimize" Width="32" Height="32" Padding="0" ToolTip="最小化">−</Button>
+    <Button Name="CloseBtn" Width="32" Height="32" Padding="0" Margin="6,0,0,0" ToolTip="关闭">×</Button>
+   </StackPanel>
+   <Button Name="Settings" Margin="0,8,0,0" Width="70" Padding="0,6">⚙ 设置</Button>
+  </StackPanel>
+  <UniformGrid Grid.Row="1" Name="Menu" Columns="3" Visibility="Collapsed" Margin="0,2,0,8">
+   <Button Name="Avatar" Margin="2,0">角色模型</Button>
+   <Button Name="Model" Margin="2,0">对话模型</Button>
+   <Button Name="Audio" Margin="2,0">调试声音</Button>
+  </UniformGrid>
+  <ScrollViewer Name="Scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="2,6,2,8">
+   <StackPanel Name="History"/>
+  </ScrollViewer>
+  <Border Grid.Row="2" Name="Options" Visibility="Collapsed" VerticalAlignment="Top" Background="#F009254D" CornerRadius="18" BorderThickness="1" BorderBrush="#80CBFF" Padding="14,10">
+   <StackPanel>
+    <DockPanel>
+     <Button Name="Done" DockPanel.Dock="Right" Padding="10,3">完成</Button>
+     <TextBlock Name="Heading" FontWeight="Bold" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ComboBox Name="Choices" Margin="0,10,0,8" Padding="6"/>
+    <TextBlock Name="Note" TextWrapping="Wrap" Foreground="#B9DFFF" FontSize="13"/>
+    <StackPanel Name="SoundControls" Visibility="Collapsed" Margin="0,8,0,0">
+     <DockPanel>
+      <TextBlock VerticalAlignment="Center">音量</TextBlock>
+      <Button Name="Play" DockPanel.Dock="Right" Padding="12,3">试听</Button>
+      <Slider Name="Volume" Maximum="100" Value="60" VerticalAlignment="Center" Margin="10,0"/>
+     </DockPanel>
+     <CheckBox Name="ReadAloud" Margin="0,6,0,0" Foreground="White">朗读小零的回复</CheckBox>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="3" Background="#BD08254E" CornerRadius="23" Padding="14,5,5,5" BorderBrush="#65BEFF" BorderThickness="1.5">
+   <DockPanel>
+    <Button Name="Send" DockPanel.Dock="Right" Width="66" Height="34" Background="#166BE1">发送</Button>
+    <Grid Margin="0,0,8,0">
+     <TextBlock Name="Hint" VerticalAlignment="Center" Foreground="#D1E8FF">跟小零说点什么…</TextBlock>
+     <TextBox Name="Input" MaxLength="500" VerticalContentAlignment="Center" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0"/>
+    </Grid>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>

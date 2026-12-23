@@ -1,0 +1,64 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ Title="赛博精灵 0.1" Width="400" Height="566" MinWidth="340" MinHeight="470"
+ WindowStartupLocation="CenterScreen" FontFamily="Microsoft YaHei UI" FontSize="14"
+ Background="#101523" Foreground="#F4F7FF">
+ <Grid Margin="20,16,20,20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="186"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel>
+   <TextBlock DockPanel.Dock="Right" Foreground="#74EAD2" VerticalAlignment="Center">●  模拟回复</TextBlock>
+   <TextBlock FontWeight="Bold" FontSize="19">赛博精灵 <Run FontSize="12" Foreground="#9DAAC6"> v0.1</Run></TextBlock>
+  </DockPanel>
+  <!-- 舞台里的坐标从左上角开始，向右是 X，向下是 Y -->
+  <Canvas Grid.Row="1" Width="300" Height="186" HorizontalAlignment="Center">
+   <Canvas.Background>
+    <RadialGradientBrush>
+     <GradientStop Color="#243361" Offset="0"/>
+     <GradientStop Color="#101523" Offset="1"/>
+    </RadialGradientBrush>
+   </Canvas.Background>
+   <Path Stroke="#8999E6" StrokeThickness="2" Data="M55,64 h8 m-4,-4 v8 M231,99 h6 m-3,-3 v6 M95,114 h3 M200,25 h3 M78,32 h3"/>
+   <Ellipse Canvas.Left="96" Canvas.Top="139" Width="108" Height="14" Fill="#203855" Stroke="#426C86"/>
+   <Ellipse Canvas.Left="119" Canvas.Top="143" Width="62" Height="6" Fill="#57CECC"/>
+   <Canvas Name="Buddy">
+    <Path Name="Body" Stroke="#ECF4FF" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+     Data="M150,69 V111 M132,144 L150,111 168,144 M150,83 L130,92 122,106 M150,83 L174,91"/>
+    <Path Name="Arm" Stroke="#ECF4FF" StrokeThickness="6" StrokeLineJoin="Round" StrokeEndLineCap="Round" Data="M174,91 L186,67">
+     <Path.RenderTransform><RotateTransform CenterX="174" CenterY="91"/></Path.RenderTransform>
+    </Path>
+    <Rectangle Canvas.Left="119" Canvas.Top="23" Width="62" Height="49" RadiusX="22" RadiusY="22" Fill="#11192F" Stroke="#ECF4FF" StrokeThickness="5"/>
+    <Path Name="Eyes" Stroke="#72F8DC" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M139,44 v8 M161,44 v8"/>
+    <Path Stroke="#72F8DC" StrokeThickness="6" StrokeEndLineCap="Round" Data="M139,77 H162 L173,82"/>
+   </Canvas>
+   <TextBlock Name="Status" Canvas.Top="159" Width="300" TextAlignment="Center" Foreground="#A9BAD9" FontSize="12">小零在听</TextBlock>
+  </Canvas>
+  <ScrollViewer Name="Scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,4,0,12">
+   <StackPanel Name="History"/>
+  </ScrollViewer>
+  <Border Grid.Row="3" Background="#1C2439" CornerRadius="12" Padding="12,6,6,6" BorderBrush="#384565" BorderThickness="1">
+   <DockPanel>
+    <Button Name="Send" DockPanel.Dock="Right" Width="66" Height="36" Background="#74EAD2" Foreground="#122439" FontWeight="Bold" Cursor="Hand">
+     <Button.Template>
+      <ControlTemplate TargetType="Button">
+       <Border Name="Panel" Background="{TemplateBinding Background}" CornerRadius="8">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Border>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="Background" Value="#ADFFEC"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Panel" Property="Opacity" Value="0.7"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate>
+     </Button.Template>发送</Button>
+    <Grid Margin="0,0,8,0">
+     <TextBlock Name="Hint" VerticalAlignment="Center" Foreground="#9CAACA">跟小零说点什么…</TextBlock>
+     <TextBox Name="Input" MaxLength="500" VerticalContentAlignment="Center" Background="Transparent" Foreground="White" CaretBrush="White" BorderThickness="0"/>
+    </Grid>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>
+
